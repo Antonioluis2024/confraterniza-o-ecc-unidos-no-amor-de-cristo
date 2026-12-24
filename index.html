@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Oculto | Sorteio Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🎁 Amigo Oculto</h1>
+            <p>Adicione os participantes e faça o sorteio de forma rápida e secreta!</p>
+        </header>
+
+        <main>
+            <!-- Área de Adicionar Participantes -->
+            <section class="input-group">
+                <input type="text" id="nomeInput" placeholder="Digite o nome do participante..." onkeypress="verificarEnter(event)">
+                <button onclick="adicionarParticipante()" class="btn-add">Adicionar</button>
+            </section>
+
+            <!-- Lista de Participantes -->
+            <section class="lista-section">
+                <h3>Participantes (<span id="contador">0</span>)</h3>
+                <ul id="listaParticipantes">
+                    <!-- Os nomes entram aqui via JS -->
+                </ul>
+            </section>
+
+            <!-- Botões de Ação -->
+            <section class="acoes">
+                <button onclick="sortear()" class="btn-sortear" id="btnSortear" disabled>Sortear Agora</button>
+                <button onclick="reiniciar()" class="btn-reiniciar">Limpar Tudo</button>
+            </section>
+
+            <!-- Área de Revelação Secreta -->
+            <section id="areaResultado" class="resultado-section hidden">
+                <h3>🎉 Sorteio realizado com sucesso!</h3>
+                <p>Selecione seu nome abaixo para revelar quem você tirou (cuidado para ninguém espiar!):</p>
+                
+                <div class="revelar-group">
+                    <select id="selectQuemVaiVer">
+                        <option value="">-- Escolha seu nome --</option>
+                    </select>
+                    <button onclick="revelarAmigo()" class="btn-revelar">Revelar</button>
+                </div>
+
+                <div id="caixaSegredo" class="caixa-segredo hidden">
+                    <p>Você tirou:</p>
+                    <h2 id="nomeSorteado"></h2>
+                    <button onclick="esconderSegredo()" class="btn-esconder">Esconder (Próximo)</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let participantes = [];
+        let resultadoSorteio = {};
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") {
+                adicionarParticipante();
+            }
+        }
+
+        function adicionarParticipante() {
+            const input = document.getElementById('nomeInput');
+            const nome = input.value.trim();
+
+            if (nome === "") {
+                alert("Por favor, digite um nome válido.");
+                return;
+            }
+            if (participantes.includes(nome)) {
+                alert("Esse nome já está na lista!");
+                return;
+            }
+
+            participantes.push(nome);
+            input.value = "";
+            input.focus();
+            atualizarLista();
+        }
+
+        function removerParticipante(index) {
+            participantes.splice(index, 1);
+            atualizarLista();
+        }
+
+        function atualizarLista() {
+            const ul = document.getElementById('listaParticipantes');
+            const contador = document.getElementById('contador');
+            const btnSortear = document.getElementById('btnSortear');
+
+            ul.innerHTML = "";
+            participantes.forEach((nome, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${nome}</span>
+                    <button class="btn-remover" onclick="removerParticipante(${index})" title="Remover">✖️</button>
+                `;
+                ul.appendChild(li);
+            });
+
+            contador.textContent = participantes.length;
+            // Só libera o botão se tiver pelo menos 3 pessoas
+            btnSortear.disabled = participantes.length < 3;
+        }
+
+        function sortear() {
+            if (participantes.length < 3) {
+                alert("Adicione pelo menos 3 participantes para o sorteio.");
+                return;
+            }
+
+            // Algoritmo de embaralhamento circular (garante que ninguém tire a si mesmo)
+            let embaralhado = [...participantes];
+            for (let i = embaralhado.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [embaralhado[i], embaralhado[j]] = [embaralhado[j], embaralhado[i]];
+            }
+
+            resultadoSorteio = {};
+            for (let i = 0; i < embaralhado.length; i++) {
+                let atual = embaralhado[i];
+                let proximo = embaralhado[(i + 1) % embaralhado.length];
+                resultadoSorteio[atual] = proximo;
+            }
+
+            // Preenche o select de revelação
+            const select = document.getElementById('selectQuemVaiVer');
+            select.innerHTML = '<option value="">-- Escolha seu nome --</option>';
+            participantes.forEach(nome => {
+                const option = document.createElement('option');
+                option.value = nome;
+                option.textContent = nome;
+                select.appendChild(option);
+            });
+
+            document.getElementById('areaResultado').classList.remove('hidden');
+            document.getElementById('caixaSegredo').classList.add('hidden');
+        }
+
+        function revelarAmigo() {
+            const select = document.getElementById('selectQuemVaiVer');
+            const nomeEscolhido = select.value;
+
+            if (nomeEscolhido === "") {
+                alert("Selecione seu nome na lista primeiro!");
+                return;
+            }
+
+            document.getElementById('nomeSorteado').textContent = resultadoSorteio[nomeEscolhido];
+            document.getElementById('caixaSegredo').classList.remove('hidden');
+        }
+
+        function esconderSegredo() {
+            document.getElementById('caixaSegredo').classList.add('hidden');
+            document.getElementById('selectQuemVaiVer').value = "";
+        }
+
+        function reiniciar() {
+            if (confirm("Deseja limpar toda a lista e recomeçar?")) {
+                participantes = [];
+                resultadoSorteio = {};
+                atualizarLista();
+                document.getElementById('areaResultado').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

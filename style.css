@@ -1,0 +1,253 @@
+/* Reset básico e fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #c0392b 0%, #8e44ad 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+/* Container Principal */
+.container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #c0392b;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Input e Botão Adicionar */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #8e44ad;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform 0.1s, opacity 0.2s, background-color 0.3s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.btn-add {
+    background-color: #8e44ad;
+    color: white;
+    padding: 0 20px;
+    font-size: 1rem;
+}
+
+.btn-add:hover {
+    background-color: #732d91;
+}
+
+/* Lista de Participantes */
+.lista-section h3 {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+#listaParticipantes {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+#listaParticipantes li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-remover {
+    background-color: transparent;
+    color: #e74c3c;
+    font-size: 1rem;
+    padding: 4px 8px;
+}
+
+.btn-remover:hover {
+    background-color: #fdecea;
+}
+
+/* Botões de Ação */
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-sortear {
+    flex: 2;
+    background-color: #27ae60;
+    color: white;
+    padding: 14px;
+    font-size: 1.05rem;
+}
+
+.btn-sortear:hover:not(:disabled) {
+    background-color: #219150;
+}
+
+.btn-sortear:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.btn-reiniciar {
+    flex: 1;
+    background-color: #ecf0f1;
+    color: #555;
+    padding: 14px;
+    font-size: 0.95rem;
+}
+
+.btn-reiniciar:hover {
+    background-color: #dfe6e9;
+}
+
+/* Seção de Resultado e Revelação */
+.resultado-section {
+    border-top: 2px dashed #e0e0e0;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.resultado-section h3 {
+    color: #27ae60;
+    margin-bottom: 8px;
+}
+
+.resultado-section p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.revelar-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.revelar-group select {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.btn-revelar {
+    background-color: #c0392b;
+    color: white;
+    padding: 0 20px;
+    font-size: 1rem;
+}
+
+.btn-revelar:hover {
+    background-color: #a93226;
+}
+
+.caixa-segredo {
+    background-color: #fdf2f2;
+    border: 2px solid #c0392b;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.caixa-segredo h2 {
+    color: #c0392b;
+    font-size: 2rem;
+    margin: 10px 0 15px 0;
+}
+
+.btn-esconder {
+    background-color: #34495e;
+    color: white;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .input-group,
+    .acoes,
+    .revelar-group {
+        flex-direction: column;
+    }
+
+    .btn-add,
+    .btn-revelar {
+        padding: 12px;
+    }
+}
